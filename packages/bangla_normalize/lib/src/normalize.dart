@@ -9,8 +9,12 @@ import 'codes.dart';
 /// vowel sign sits between them.
 enum NuktaForm { composed, decomposed }
 
+/// Options for [normalize].
 class NormalizeOptions {
+  /// Whether য়, ড়, and ঢ় are stored as one code point or as base + nukta.
   final NuktaForm nukta;
+
+  /// [nukta] defaults to [NuktaForm.composed].
   const NormalizeOptions({this.nukta = NuktaForm.composed});
 }
 
@@ -90,15 +94,17 @@ List<int> _decomposeBangla(List<int> cps) {
 void _placeNukta(List<int> out, int index, bool compose) {
   final cp = out[index];
   if (cp == rra || cp == rha || cp == yya) {
-    if (index + 1 < out.length && out[index + 1] == nukta)
+    if (index + 1 < out.length && out[index + 1] == nukta) {
       out.removeAt(index + 1);
+    }
     return;
   }
   final mapped = compose ? composeNukta(cp) : null;
   if (mapped != null) {
     out[index] = mapped;
-    if (index + 1 < out.length && out[index + 1] == nukta)
+    if (index + 1 < out.length && out[index + 1] == nukta) {
       out.removeAt(index + 1);
+    }
     return;
   }
   if (isConsonant(cp) && (index + 1 >= out.length || out[index + 1] != nukta)) {

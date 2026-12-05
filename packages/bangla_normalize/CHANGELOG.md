@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- No behavior change.
+- Fix the static-analysis lints reported for 0.1.0: the library doc in `codes.dart`, and `if` statements whose bodies were not blocks.
+- Document `NormalizeOptions`, `SearchKeyOptions.new`, and `SearchKeyOptions.digits`.
+
 ## 0.1.0
 
 - Initial release.

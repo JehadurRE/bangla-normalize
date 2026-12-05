@@ -36,16 +36,19 @@ bool _breaksBetween(List<int> cps, int index) {
       (right == gcbL || right == gcbV || right == gcbLv || right == gcbLvt)) {
     return false;
   }
-  if ((left == gcbLv || left == gcbV) && (right == gcbV || right == gcbT))
+  if ((left == gcbLv || left == gcbV) && (right == gcbV || right == gcbT)) {
     return false;
+  }
   if ((left == gcbLvt || left == gcbT) && right == gcbT) return false;
   if (right == gcbExtend || right == gcbZwj) return false;
   if (right == gcbSpacing) return false;
   if (left == gcbPrepend) return false;
-  if (incb(cps[index + 1]) == incbConsonant && _linkerBefore(cps, index))
+  if (incb(cps[index + 1]) == incbConsonant && _linkerBefore(cps, index)) {
     return false;
-  if (isExtendedPictographic(cps[index + 1]) && _emojiZwjBefore(cps, index))
+  }
+  if (isExtendedPictographic(cps[index + 1]) && _emojiZwjBefore(cps, index)) {
     return false;
+  }
   if (left == gcbRegional &&
       right == gcbRegional &&
       _regionalRun(cps, index).isOdd) {

@@ -5,7 +5,7 @@ Two libraries, one set of fixtures:
 - [`packages/bangla-normalize`](packages/bangla-normalize) — TypeScript, ESM and CommonJS, for Node 20+.
 - [`packages/bangla_normalize`](packages/bangla_normalize) — pure Dart, no Flutter dependency.
 
-Both expose `normalize`, `searchKey`, and `graphemes`. Source: [github.com/JehadurRE/bangla-normalize](https://github.com/JehadurRE/bangla-normalize). Version 0.1.0 is prepared for npm and pub.dev; the registries stay empty until those packages are published.
+Both expose `normalize`, `searchKey`, and `graphemes`. Source: [github.com/JehadurRE/bangla-normalize](https://github.com/JehadurRE/bangla-normalize). The Dart package is 0.1.1. The JavaScript package is 0.1.0.
 
 Author: Md. Jehadur Rahman Emran. License: MIT, copyright 2026.
 
@@ -179,7 +179,7 @@ Checked 3 December 2026.
 
 [bnunicodenormalizer](https://pypi.org/project/bnunicodenormalizer/) is a Python package on PyPI for Bangla Unicode normalisation.
 
-This project adds a pure Dart package, one fixture file that both languages must pass, and conservative `searchKey` defaults (ন/ণ, শ/ষ/স, vowel length, and ৎ→ত stay off unless asked). Version 0.1.0 is prepared for npm and pub.dev and has not been published yet.
+This project adds a pure Dart package, one fixture file that both languages must pass, and conservative `searchKey` defaults (ন/ণ, শ/ষ/স, vowel length, and ৎ→ত stay off unless asked). The Dart package is 0.1.1. The JavaScript package is 0.1.0.
 
 ## Limits
 

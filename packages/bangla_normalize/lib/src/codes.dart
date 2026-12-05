@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 /// Bengali block constants and classifiers. Names follow the Unicode character names.
+library;
 
 const int virama = 0x09cd;
 const int nukta = 0x09bc;

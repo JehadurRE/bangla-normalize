@@ -16,10 +16,14 @@ class SearchKeyOptions {
   final bool nasals;
   final bool vowelLength;
   final bool khandaTa;
+
+  /// When true, decimal digits fold to ASCII `0`–`9`. Defaults to true.
   final bool digits;
   final bool punctuation;
   final bool stripJoiners;
 
+  /// [digits], [punctuation], and [stripJoiners] default to true.
+  /// The spelling folds default to false.
   const SearchKeyOptions({
     this.sibilants = false,
     this.nasals = false,
