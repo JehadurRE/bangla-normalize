@@ -4,10 +4,15 @@ description: >-
   and hasanta sequences that NFC leaves alone, and builds search keys and
   grapheme clusters.
 version: 0.1.0
-publish_to: "none"
 repository: https://github.com/JehadurRE/bangla-normalize
 homepage: https://github.com/JehadurRE/bangla-normalize
 issue_tracker: https://github.com/JehadurRE/bangla-normalize/issues
+topics:
+  - bangla
+  - bengali
+  - unicode
+  - text
+  - search
 environment:
   sdk: ">=3.3.0 <4.0.0"
 
