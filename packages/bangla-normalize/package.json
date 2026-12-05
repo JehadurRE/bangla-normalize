@@ -1,0 +1,45 @@
+{
+  "name": "bangla-normalize",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bangla (Bengali) Unicode normalizer: orthography, search keys, and grapheme clusters. NFC is not enough for য়, ড়, ঢ়, khanda ta, or vowel-sign order.",
+  "license": "MIT",
+  "author": "Md. Jehadur Rahman Emran",
+  "homepage": "https://github.com/JehadurRE/bangla-normalize",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JehadurRE/bangla-normalize.git",
+    "directory": "packages/bangla-normalize"
+  },
+  "bugs": {
+    "url": "https://github.com/JehadurRE/bangla-normalize/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/fixtures.test.mjs",
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit && tsc -p tsconfig.cjs.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

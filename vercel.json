@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --prefix packages/bangla-normalize && npm install --prefix demo",
+  "buildCommand": "npm run build --prefix packages/bangla-normalize && npm run build --prefix demo",
+  "outputDirectory": "demo/dist"
+}

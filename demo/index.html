@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b4232c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='serif' fill='white'%3Eব%3C/text%3E%3C/svg%3E" />
+    <title>Bangla normalize</title>
+    <meta
+      name="description"
+      content="See why two Bangla strings that look the same still fail a compare, and what normalize, searchKey, and graphemes do to them."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <h1>Same ink, different code points.</h1>
+      <p class="lede">
+        Paste Bangla. The three results are what a store, a search index, and a
+        truncation should use. NFC is shown beside them because it leaves য়, ড়,
+        ঢ়, vowel-sign order, and legacy khanda ta alone.
+      </p>
+    </header>
+
+    <main>
+      <section class="sheet" aria-labelledby="inspect-heading">
+        <div class="sheet-head">
+          <h2 id="inspect-heading">Inspect one string</h2>
+          <button type="button" id="load-yya" class="text-button">Load রযে়ছে</button>
+        </div>
+        <label class="field">
+          <span>Text</span>
+          <textarea id="source" lang="bn" rows="3" spellcheck="false">রযে়ছে</textarea>
+        </label>
+        <fieldset class="folds">
+          <legend>Search key</legend>
+          <label><input type="checkbox" data-fold="digits" checked /> Digits to ASCII</label>
+          <label><input type="checkbox" data-fold="punctuation" checked /> Drop punctuation</label>
+          <label><input type="checkbox" data-fold="stripJoiners" checked /> Drop ZWJ and ZWNJ</label>
+          <label><input type="checkbox" data-fold="nasals" /> ণ to ন</label>
+          <label><input type="checkbox" data-fold="sibilants" /> শ and ষ to স</label>
+          <label><input type="checkbox" data-fold="vowelLength" /> Long ই and উ to short</label>
+          <label><input type="checkbox" data-fold="khandaTa" /> ৎ to ত</label>
+        </fieldset>
+        <div id="inspect" class="results" aria-live="polite"></div>
+      </section>
+
+      <section class="sheet" aria-labelledby="compare-heading">
+        <div class="sheet-head">
+          <h2 id="compare-heading">Do these two strings match?</h2>
+          <div class="preset-row">
+            <button type="button" id="pair-yya" class="text-button">য় pair</button>
+            <button type="button" id="pair-nasal" class="text-button">ন / ণ pair</button>
+          </div>
+        </div>
+        <div class="pair">
+          <label class="field">
+            <span>First</span>
+            <textarea id="left" lang="bn" rows="2" spellcheck="false">মনীন্দ্র</textarea>
+          </label>
+          <label class="field">
+            <span>Second</span>
+            <textarea id="right" lang="bn" rows="2" spellcheck="false">মণীন্দ্র</textarea>
+          </label>
+        </div>
+        <div id="verdict" class="verdict" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Storage form, not a spellchecker.
+        <a href="https://github.com/JehadurRE/bangla-normalize">Source</a>
+      </p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

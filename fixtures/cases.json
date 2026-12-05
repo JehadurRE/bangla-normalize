@@ -1,0 +1,933 @@
+{
+  "normalize": [
+    {
+      "id": "yya-from-parts",
+      "input": "\u09af\u09bc",
+      "expected": "\u09df",
+      "nfc": "\u09af\u09bc",
+      "note": "YA + nukta recomposes to YYA. NFC leaves the exclusion decomposed.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "rra-stays-composed",
+      "input": "\u09dc",
+      "expected": "\u09dc",
+      "nfc": "\u09a1\u09bc",
+      "note": "RRA is kept as one letter. NFC decomposes it.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "rra-from-parts",
+      "input": "\u09a1\u09bc",
+      "expected": "\u09dc",
+      "nfc": "\u09a1\u09bc",
+      "note": "DDA + nukta recomposes to RRA.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "rha-from-parts",
+      "input": "\u09a2\u09bc",
+      "expected": "\u09dd",
+      "nfc": "\u09a2\u09bc",
+      "note": "DDHA + nukta recomposes to RHA.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "nukta-across-e",
+      "input": "\u09b0\u09af\u09c7\u09bc\u099b\u09c7",
+      "expected": "\u09b0\u09df\u09c7\u099b\u09c7",
+      "nfc": "\u09b0\u09af\u09c7\u09bc\u099b\u09c7",
+      "note": "\u09b0\u09af\u09c7\u09bc\u099b\u09c7. The nukta is stranded after e-kar; vowel signs are combining class 0, so NFC cannot move it.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "nukta-after-ii",
+      "input": "\u0995\u09c7\u09a8\u09cd\u09a6\u09cd\u09b0\u09c0\u09af\u09bc",
+      "expected": "\u0995\u09c7\u09a8\u09cd\u09a6\u09cd\u09b0\u09c0\u09df",
+      "nfc": "\u0995\u09c7\u09a8\u09cd\u09a6\u09cd\u09b0\u09c0\u09af\u09bc",
+      "note": "\u0995\u09c7\u09a8\u09cd\u09a6\u09cd\u09b0\u09c0\u09af\u09bc written with YA + nukta after ii-kar.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "february-composed",
+      "input": "\u09ab\u09c7\u09ac\u09cd\u09b0\u09c1\u09df\u09be\u09b0\u09bf",
+      "expected": "\u09ab\u09c7\u09ac\u09cd\u09b0\u09c1\u09df\u09be\u09b0\u09bf",
+      "nfc": "\u09ab\u09c7\u09ac\u09cd\u09b0\u09c1\u09af\u09bc\u09be\u09b0\u09bf",
+      "note": "\u09ab\u09c7\u09ac\u09cd\u09b0\u09c1\u09af\u09bc\u09be\u09b0\u09bf stays. A reported normalizer bug rewrote this word by moving ra.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "february-nukta-after-aa",
+      "input": "\u09ab\u09c7\u09ac\u09cd\u09b0\u09c1\u09af\u09be\u09bc\u09b0\u09bf",
+      "expected": "\u09ab\u09c7\u09ac\u09cd\u09b0\u09c1\u09df\u09be\u09b0\u09bf",
+      "nfc": "\u09ab\u09c7\u09ac\u09cd\u09b0\u09c1\u09af\u09be\u09bc\u09b0\u09bf",
+      "note": "Nukta typed after aa still belongs to YA.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "nukta-decomposed-option",
+      "input": "\u09dc",
+      "expected": "\u09a1\u09bc",
+      "nfc": "\u09a1\u09bc",
+      "note": "Opt into the NFC spelling of RRA when a pipeline requires it.",
+      "nfcDiffers": false,
+      "options": {
+        "nukta": "decomposed"
+      }
+    },
+    {
+      "id": "nukta-decomposed-still-moves",
+      "input": "\u09b0\u09af\u09c7\u09bc\u099b\u09c7",
+      "expected": "\u09b0\u09af\u09bc\u09c7\u099b\u09c7",
+      "nfc": "\u09b0\u09af\u09c7\u09bc\u099b\u09c7",
+      "note": "Decomposed mode still pulls the nukta onto YA, which NFC does not.",
+      "nfcDiffers": true,
+      "options": {
+        "nukta": "decomposed"
+      }
+    },
+    {
+      "id": "o-parts",
+      "input": "\u0995\u09c7\u09be",
+      "expected": "\u0995\u09cb",
+      "nfc": "\u0995\u09cb",
+      "note": "\u09c7 + \u09be composes to \u09cb, as NFC also does.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "o-swapped",
+      "input": "\u0995\u09be\u09c7",
+      "expected": "\u0995\u09cb",
+      "nfc": "\u0995\u09be\u09c7",
+      "note": "\u09be + \u09c7 is the same vowel typed in the other order. Both signs have class 0, so NFC keeps them swapped.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "o-visual",
+      "input": "\u09c7\u0995\u09be",
+      "expected": "\u0995\u09cb",
+      "nfc": "\u09c7\u0995\u09be",
+      "note": "\u09c7\u0995\u09be is visual order for \u0995\u09cb.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "o-whole-before",
+      "input": "\u09cb\u0995",
+      "expected": "\u0995\u09cb",
+      "nfc": "\u09cb\u0995",
+      "note": "The whole \u09cb stored before the consonant.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "au-parts",
+      "input": "\u0995\u09c7\u09d7",
+      "expected": "\u0995\u09cc",
+      "nfc": "\u0995\u09cc",
+      "note": "\u09c7 + \u09d7 composes to \u09cc.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "au-swapped",
+      "input": "\u0995\u09d7\u09c7",
+      "expected": "\u0995\u09cc",
+      "nfc": "\u0995\u09d7\u09c7",
+      "note": "\u09d7 + \u09c7 still composes to \u09cc.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "i-visual",
+      "input": "\u09bf\u0995",
+      "expected": "\u0995\u09bf",
+      "nfc": "\u09bf\u0995",
+      "note": "\u09bf stored before the consonant moves after it.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "e-across-conjunct",
+      "input": "\u09c7\u0995\u09cd\u0995\u09be",
+      "expected": "\u0995\u09cd\u0995\u09cb",
+      "nfc": "\u09c7\u0995\u09cd\u0995\u09be",
+      "note": "\u09c7\u0995\u09cd\u0995\u09be is visual order for \u0995\u09cd\u0995\u09cb.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "chandra-before-aa",
+      "input": "\u099a\u0981\u09be\u09a6",
+      "expected": "\u099a\u09be\u0981\u09a6",
+      "nfc": "\u099a\u0981\u09be\u09a6",
+      "note": "\u099a\u0981\u09be\u09a6 stores candrabindu before aa. The mark belongs after the vowel sign.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "duplicate-aa",
+      "input": "\u0995\u09be\u09be",
+      "expected": "\u0995\u09be",
+      "nfc": "\u0995\u09be\u09be",
+      "note": "A doubled aa-kar collapses.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "aa-before-hasanta",
+      "input": "\u0995\u09be\u09cd\u0995",
+      "expected": "\u0995\u09cd\u0995\u09be",
+      "nfc": "\u0995\u09be\u09cd\u0995",
+      "note": "\u0995\u09be\u09cd\u0995 is the conjunct \u0995\u09cd\u0995 with aa typed too early.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "hasanta-then-aa-then-ka",
+      "input": "\u0995\u09cd\u09be\u0995",
+      "expected": "\u0995\u09cd\u0995\u09be",
+      "nfc": "\u0995\u09cd\u09be\u0995",
+      "note": "\u0995\u09cd\u09be\u0995 likewise.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "stray-hasanta-before-aa",
+      "input": "\u0995\u09cd\u09be",
+      "expected": "\u0995\u09be",
+      "nfc": "\u0995\u09cd\u09be",
+      "note": "A hasanta between a consonant and its vowel sign is stray.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "a-plus-aa",
+      "input": "\u0985\u09be\u09ae\u09bf",
+      "expected": "\u0986\u09ae\u09bf",
+      "nfc": "\u0985\u09be\u09ae\u09bf",
+      "note": "\u0985\u09be\u09ae\u09bf is \u0986\u09ae\u09bf. Unicode Table 12-11 says not to spell \u0986 as \u0985 + \u09be.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "kokborok-ua",
+      "input": "\u0989\u09be",
+      "expected": "\u0989\u09be",
+      "nfc": "\u0989\u09be",
+      "note": "\u0989\u09be is the Kokborok diphthong in Table 12-12 and is not rewritten.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "kokborok-aw",
+      "input": "\u0985\u09d7",
+      "expected": "\u0985\u09d7",
+      "nfc": "\u0985\u09d7",
+      "note": "\u0985\u09d7 is the Kokborok vowel aw and is not rewritten.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "ae",
+      "input": "\u0985\u09cd\u09af\u09be",
+      "expected": "\u0985\u09cd\u09af\u09be",
+      "nfc": "\u0985\u09cd\u09af\u09be",
+      "note": "\u0985\u09cd\u09af\u09be, the hasanta-ya spelling of [\u00e6], stays.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "e-ae",
+      "input": "\u098f\u09cd\u09af\u09be",
+      "expected": "\u098f\u09cd\u09af\u09be",
+      "nfc": "\u098f\u09cd\u09af\u09be",
+      "note": "\u098f\u09cd\u09af\u09be stays.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "hothat-final",
+      "input": "\u09b9\u09a0\u09be\u09a4\u09cd",
+      "expected": "\u09b9\u09a0\u09be\u09ce",
+      "nfc": "\u09b9\u09a0\u09be\u09a4\u09cd",
+      "note": "Word-final dead ta is khanda ta.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "hothat-zwj",
+      "input": "\u09b9\u09a0\u09be\u09a4\u09cd\u200d",
+      "expected": "\u09b9\u09a0\u09be\u09ce",
+      "nfc": "\u09b9\u09a0\u09be\u09a4\u09cd\u200d",
+      "note": "The Unicode 4.0 spelling ta + hasanta + ZWJ.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "hothat-zwj-before",
+      "input": "\u09b9\u09a0\u09be\u09a4\u200d\u09cd",
+      "expected": "\u09b9\u09a0\u09be\u09ce",
+      "nfc": "\u09b9\u09a0\u09be\u09a4\u200d\u09cd",
+      "note": "The same legacy spelling with ZWJ before the hasanta.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "utkorsho",
+      "input": "\u0989\u09a4\u09cd\u0995\u09b0\u09cd\u09b7",
+      "expected": "\u0989\u09ce\u0995\u09b0\u09cd\u09b7",
+      "nfc": "\u0989\u09a4\u09cd\u0995\u09b0\u09cd\u09b7",
+      "note": "\u0989\u09a4\u09cd\u0995\u09b0\u09cd\u09b7. Dead ta before ka is khanda ta; ka is not in the conjunct list.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "tyaag",
+      "input": "\u09a4\u09cd\u09af\u09be\u0997",
+      "expected": "\u09a4\u09cd\u09af\u09be\u0997",
+      "nfc": "\u09a4\u09cd\u09af\u09be\u0997",
+      "note": "\u09a4\u09cd\u09af\u09be\u0997 keeps ta + hasanta + ya. Ya is one of the seven consonants that still conjunct with ta.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "tta",
+      "input": "\u09a4\u09cd\u09a4",
+      "expected": "\u09a4\u09cd\u09a4",
+      "nfc": "\u09a4\u09cd\u09a4",
+      "note": "\u09a4\u09cd\u09a4 stays a conjunct.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "ttha",
+      "input": "\u09a4\u09cd\u09a5",
+      "expected": "\u09a4\u09cd\u09a5",
+      "nfc": "\u09a4\u09cd\u09a5",
+      "note": "\u09a4\u09cd\u09a5 stays a conjunct.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "tna",
+      "input": "\u09a4\u09cd\u09a8",
+      "expected": "\u09a4\u09cd\u09a8",
+      "nfc": "\u09a4\u09cd\u09a8",
+      "note": "\u09a4\u09cd\u09a8 stays a conjunct.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "tba",
+      "input": "\u09a4\u09cd\u09ac",
+      "expected": "\u09a4\u09cd\u09ac",
+      "nfc": "\u09a4\u09cd\u09ac",
+      "note": "\u09a4\u09cd\u09ac stays a conjunct.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "tma",
+      "input": "\u09a4\u09cd\u09ae",
+      "expected": "\u09a4\u09cd\u09ae",
+      "nfc": "\u09a4\u09cd\u09ae",
+      "note": "\u09a4\u09cd\u09ae stays a conjunct.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "tra",
+      "input": "\u09a4\u09cd\u09b0",
+      "expected": "\u09a4\u09cd\u09b0",
+      "nfc": "\u09a4\u09cd\u09b0",
+      "note": "\u09a4\u09cd\u09b0 stays a conjunct.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "tla-khanda",
+      "input": "\u09a4\u09cd\u09b2",
+      "expected": "\u09ce\u09b2",
+      "nfc": "\u09a4\u09cd\u09b2",
+      "note": "La is not in the \u00a712.2 list, so dead ta before la becomes khanda ta.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "explicit-hasanta-ta",
+      "input": "\u09a4\u09cd\u200c",
+      "expected": "\u09a4\u09cd\u200c",
+      "nfc": "\u09a4\u09cd\u200c",
+      "note": "ta + hasanta + ZWNJ is an explicit hasanta, not khanda ta.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "explicit-hasanta-before-ka",
+      "input": "\u09a4\u09cd\u200c\u0995",
+      "expected": "\u09a4\u09cd\u200c\u0995",
+      "nfc": "\u09a4\u09cd\u200c\u0995",
+      "note": "ZWNJ blocks both the conjunct and the khanda-ta rewrite.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "reph-khanda",
+      "input": "\u09b0\u09cd\u09a4\u09cd",
+      "expected": "\u09b0\u09cd\u09ce",
+      "nfc": "\u09b0\u09cd\u09a4\u09cd",
+      "note": "Reph can sit on khanda ta. The dead ta at the end still becomes U+09CE.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "ya-phala-ra",
+      "input": "\u09b0\u200d\u09cd\u09af",
+      "expected": "\u09b0\u200d\u09cd\u09af",
+      "nfc": "\u09b0\u200d\u09cd\u09af",
+      "note": "\u09b0\u200d\u09cd\u09af keeps ZWJ before the hasanta. Without it, ra + hasanta + ya is reph.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "reph-ya",
+      "input": "\u09b0\u09cd\u09af",
+      "expected": "\u09b0\u09cd\u09af",
+      "nfc": "\u09b0\u09cd\u09af",
+      "note": "\u09b0\u09cd\u09af, reph over ya, stays distinct from \u09b0\u200d\u09cd\u09af.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "ra-virama-zwj-ya",
+      "input": "\u09b0\u09cd\u200d\u09af",
+      "expected": "\u09b0\u09cd\u200d\u09af",
+      "nfc": "\u09b0\u09cd\u200d\u09af",
+      "note": "ra + hasanta + ZWJ + ya is the third spelling in \u00a712.2 and is not rewritten to \u09b0\u200d\u09cd\u09af.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "strip-zwj-on-ya-phala",
+      "input": "\u0995\u200d\u09cd\u09af",
+      "expected": "\u0995\u09cd\u09af",
+      "nfc": "\u0995\u200d\u09cd\u09af",
+      "note": "ZWJ before hasanta is only meaningful on ra. Elsewhere it is dropped.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "explicit-kssa",
+      "input": "\u0995\u09cd\u200c\u09b7",
+      "expected": "\u0995\u09cd\u200c\u09b7",
+      "nfc": "\u0995\u09cd\u200c\u09b7",
+      "note": "\u0995\u09cd\u200c\u09b7 keeps ZWNJ so the hasanta stays visible.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "half-form-zwj",
+      "input": "\u0995\u09cd\u200d\u09b7",
+      "expected": "\u0995\u09cd\u200d\u09b7",
+      "nfc": "\u0995\u09cd\u200d\u09b7",
+      "note": "ZWJ after hasanta requests the half form and stays.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "double-hasanta",
+      "input": "\u0995\u09cd\u09cd\u0995",
+      "expected": "\u0995\u09cd\u0995",
+      "nfc": "\u0995\u09cd\u09cd\u0995",
+      "note": "A doubled hasanta collapses.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "orphan-hasanta",
+      "input": "\u09cd\u0995",
+      "expected": "\u0995",
+      "nfc": "\u09cd\u0995",
+      "note": "A leading hasanta has nothing to kill.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "family-ya-phala",
+      "input": "\u09ab\u09cd\u09af\u09be\u09ae\u09bf\u09b2\u09bf\u09aa\u09cd\u09b0\u09ac\u09b2\u09c7\u09ae\u09c7\u09b0",
+      "expected": "\u09ab\u09cd\u09af\u09be\u09ae\u09bf\u09b2\u09bf\u09aa\u09cd\u09b0\u09ac\u09b2\u09c7\u09ae\u09c7\u09b0",
+      "nfc": "\u09ab\u09cd\u09af\u09be\u09ae\u09bf\u09b2\u09bf\u09aa\u09cd\u09b0\u09ac\u09b2\u09c7\u09ae\u09c7\u09b0",
+      "note": "\u09ab\u09cd\u09af\u09be\u09ae\u09bf\u09b2\u09bf\u09aa\u09cd\u09b0\u09ac\u09b2\u09c7\u09ae\u09c7\u09b0. Ya-phala plus aa must not be rewritten as \u09ab\u09af\u09be.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "zwj-stack-before-hyphen",
+      "input": "\u0986\u09b2\u200d\u200d-\u0995\u09cb\u09b0\u0986\u09a8",
+      "expected": "\u0986\u09b2-\u0995\u09cb\u09b0\u0986\u09a8",
+      "nfc": "\u0986\u09b2\u200d\u200d-\u0995\u09cb\u09b0\u0986\u09a8",
+      "note": "Stacked ZWJs that are not next to a hasanta are removed. Drawn from a public report of joiner stacks crashing a normalizer.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "trailing-zwj",
+      "input": "\u09ac\u09b2\u09ac\u09cb\u200d\u200d\u200d",
+      "expected": "\u09ac\u09b2\u09ac\u09cb",
+      "nfc": "\u09ac\u09b2\u09ac\u09cb\u200d\u200d\u200d",
+      "note": "Trailing ZWJs after a vowel sign are removed.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "zwsp-and-khanda",
+      "input": "\u09b8\u09b2\u200b\u099d\u09c7\u09a8\u09bf\u09a4\u09cd\u200d\u200d\u09b8\u09bf\u09a8",
+      "expected": "\u09b8\u09b2\u099d\u09c7\u09a8\u09bf\u09ce\u09b8\u09bf\u09a8",
+      "nfc": "\u09b8\u09b2\u200b\u099d\u09c7\u09a8\u09bf\u09a4\u09cd\u200d\u200d\u09b8\u09bf\u09a8",
+      "note": "ZWSP is removed. ta + hasanta + ZWJ before sa is legacy khanda ta.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "colon-visarga",
+      "input": "\u09a6\u09c1:\u0996",
+      "expected": "\u09a6\u09c1\u0983\u0996",
+      "nfc": "\u09a6\u09c1:\u0996",
+      "note": "\u09a6\u09c1:\u0996 uses an ASCII colon for visarga.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "fullwidth-colon",
+      "input": "\u09a6\u09c1\uff1a\u0996",
+      "expected": "\u09a6\u09c1\u0983\u0996",
+      "nfc": "\u09a6\u09c1\uff1a\u0996",
+      "note": "A fullwidth colon between Bangla letters is the same visarga.",
+      "nfcDiffers": true
+    },
+    {
+      "id": "label-colon",
+      "input": "\u09a8\u09be\u09ae: \u0995\u09b0\u09bf\u09ae",
+      "expected": "\u09a8\u09be\u09ae: \u0995\u09b0\u09bf\u09ae",
+      "nfc": "\u09a8\u09be\u09ae: \u0995\u09b0\u09bf\u09ae",
+      "note": "A colon before a space is a label, not a visarga.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "time-colon",
+      "input": "\u09e7\u09e8:\u09e9\u09e6",
+      "expected": "\u09e7\u09e8:\u09e9\u09e6",
+      "nfc": "\u09e7\u09e8:\u09e9\u09e6",
+      "note": "Digits around a colon are a time, not a visarga.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "emoji-sentence",
+      "input": "\u09b8\u09be\u09ac\u09be\u09b8! \u09b8\u09cb\u09a8\u09be\u09b0 \u099b\u09c7\u09b2\u09c7\u09b0\u09be! \u09a4\u09cb\u09b0\u09be\u0987 \u09a4\u09cb \u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09ad\u09ac\u09bf\u09b7\u09cd\u09af\u09ce \ud83d\ude2a",
+      "expected": "\u09b8\u09be\u09ac\u09be\u09b8! \u09b8\u09cb\u09a8\u09be\u09b0 \u099b\u09c7\u09b2\u09c7\u09b0\u09be! \u09a4\u09cb\u09b0\u09be\u0987 \u09a4\u09cb \u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09ad\u09ac\u09bf\u09b7\u09cd\u09af\u09ce \ud83d\ude2a",
+      "nfc": "\u09b8\u09be\u09ac\u09be\u09b8! \u09b8\u09cb\u09a8\u09be\u09b0 \u099b\u09c7\u09b2\u09c7\u09b0\u09be! \u09a4\u09cb\u09b0\u09be\u0987 \u09a4\u09cb \u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09ad\u09ac\u09bf\u09b7\u09cd\u09af\u09ce \ud83d\ude2a",
+      "note": "A sentence keeps spaces, punctuation, and emoji. Drawn from a public report where emoji became empty.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "english-kept",
+      "input": "PART A \u09ac\u09be\u0982\u09b2\u09be",
+      "expected": "PART A \u09ac\u09be\u0982\u09b2\u09be",
+      "nfc": "PART A \u09ac\u09be\u0982\u09b2\u09be",
+      "note": "Latin text is preserved, including case.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "latin-precomposed",
+      "input": "caf\u00e9",
+      "expected": "caf\u00e9",
+      "nfc": "caf\u00e9",
+      "note": "Non-Bangla letters are not put through a general NFC pass.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "assamese-ra",
+      "input": "\u09f0\u09cd\u0995",
+      "expected": "\u09f0\u09cd\u0995",
+      "nfc": "\u09f0\u09cd\u0995",
+      "note": "Assamese ra stays distinct from \u09b0.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "nbsp-kept",
+      "input": "\u0995\u00a0\u0995",
+      "expected": "\u0995\u00a0\u0995",
+      "nfc": "\u0995\u00a0\u0995",
+      "note": "NBSP is real whitespace and is kept. The search key folds it.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "empty",
+      "input": "",
+      "expected": "",
+      "nfc": "",
+      "note": "Empty input.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "digits-kept",
+      "input": "\u09aa\u09c3\u09b7\u09cd\u09a0\u09be \u09e7\u09e8",
+      "expected": "\u09aa\u09c3\u09b7\u09cd\u09a0\u09be \u09e7\u09e8",
+      "nfc": "\u09aa\u09c3\u09b7\u09cd\u09a0\u09be \u09e7\u09e8",
+      "note": "Bangla digits are not rewritten to ASCII by normalize.",
+      "nfcDiffers": false
+    },
+    {
+      "id": "so-70677462-monindra",
+      "input": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "expected": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "nfc": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "nfcDiffers": false,
+      "note": "Stack Overflow 70677462 (12 Jan 2022): \u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 uses U+09A8. normalize keeps it distinct from the U+09A3 spelling. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali"
+    },
+    {
+      "id": "so-70677462-monindra-nna",
+      "input": "\u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "expected": "\u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "nfc": "\u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "nfcDiffers": false,
+      "note": "Stack Overflow 70677462: \u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 uses U+09A3 in the second letter. normalize does not fold it to U+09A8. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali"
+    },
+    {
+      "id": "so-70677462-sentence-na",
+      "input": "\u09aa\u09cd\u09b0\u09be\u09df\u09b6\u09cd\u099a\u09bf\u09a4\u09cd\u09a4 - \u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 \u0993 \u09a4\u09be\u09b0 \u09aa\u09dc\u09be\u09b6\u09c1\u09a8\u09be",
+      "expected": "\u09aa\u09cd\u09b0\u09be\u09df\u09b6\u09cd\u099a\u09bf\u09a4\u09cd\u09a4 - \u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 \u0993 \u09a4\u09be\u09b0 \u09aa\u09dc\u09be\u09b6\u09c1\u09a8\u09be",
+      "nfc": "\u09aa\u09cd\u09b0\u09be\u09af\u09bc\u09b6\u09cd\u099a\u09bf\u09a4\u09cd\u09a4 - \u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 \u0993 \u09a4\u09be\u09b0 \u09aa\u09a1\u09bc\u09be\u09b6\u09c1\u09a8\u09be",
+      "nfcDiffers": true,
+      "note": "The first example sentence in Stack Overflow 70677462. \u09af\u09bc and \u09a1\u09bc stay composed, and \u09a8 stays U+09A8. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali"
+    },
+    {
+      "id": "so-70677462-sentence-nna",
+      "input": "\u09aa\u09cd\u09b0\u09be\u09df\u09b6\u09cd\u099a\u09bf\u09a4\u09cd\u09a4 - \u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 \u0993 \u09a4\u09be\u09b0 \u09aa\u09dc\u09be\u09b6\u09c1\u09a8\u09be",
+      "expected": "\u09aa\u09cd\u09b0\u09be\u09df\u09b6\u09cd\u099a\u09bf\u09a4\u09cd\u09a4 - \u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 \u0993 \u09a4\u09be\u09b0 \u09aa\u09dc\u09be\u09b6\u09c1\u09a8\u09be",
+      "nfc": "\u09aa\u09cd\u09b0\u09be\u09af\u09bc\u09b6\u09cd\u099a\u09bf\u09a4\u09cd\u09a4 - \u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 \u0993 \u09a4\u09be\u09b0 \u09aa\u09a1\u09bc\u09be\u09b6\u09c1\u09a8\u09be",
+      "nfcDiffers": true,
+      "note": "The second example sentence in Stack Overflow 70677462. It differs from the first only by U+09A3 versus U+09A8. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali"
+    },
+    {
+      "id": "aice-yya-identifier",
+      "input": "\u09b0\u09be\u09df",
+      "expected": "\u09b0\u09be\u09df",
+      "nfc": "\u09b0\u09be\u09af\u09bc",
+      "nfcDiffers": true,
+      "note": "Identifier stored as U+09DF. NFC decomposes it. AiCE-Lab, 6 Nov 2026, describes this composition exclusion as a duplicate-record problem for names. https://www.aice-lab.bd/posts/unicode-normalization-bengali-text-identifiers/"
+    },
+    {
+      "id": "aice-yya-identifier-decomposed",
+      "input": "\u09b0\u09be\u09af\u09bc",
+      "expected": "\u09b0\u09be\u09df",
+      "nfc": "\u09b0\u09be\u09af\u09bc",
+      "nfcDiffers": true,
+      "note": "The same identifier stored as U+09AF U+09BC. normalize makes it identical to the U+09DF form. AiCE-Lab, 6 Nov 2026. https://www.aice-lab.bd/posts/unicode-normalization-bengali-text-identifiers/"
+    }
+  ],
+  "searchKey": [
+    {
+      "id": "orthographic-identity",
+      "input": "\u09b6\u09bf\u0995\u09cd\u09b7\u0995",
+      "expected": "\u09b6\u09bf\u0995\u09cd\u09b7\u0995",
+      "note": "Without letter folds, the spelling is unchanged."
+    },
+    {
+      "id": "sibilants",
+      "input": "\u09b6\u09bf\u0995\u09cd\u09b7\u0995",
+      "expected": "\u09b8\u09bf\u0995\u09cd\u09b8\u0995",
+      "note": "\u09b6 and \u09b7 fold to \u09b8 only when asked.",
+      "options": {
+        "sibilants": true
+      }
+    },
+    {
+      "id": "sibilants-match",
+      "input": "\u09b8\u09bf\u0995\u09cd\u09b7\u0995",
+      "expected": "\u09b8\u09bf\u0995\u09cd\u09b8\u0995",
+      "note": "The folded spelling matches \u09b6\u09bf\u0995\u09cd\u09b7\u0995.",
+      "options": {
+        "sibilants": true
+      }
+    },
+    {
+      "id": "vowel-length-off",
+      "input": "\u0995\u09c0",
+      "expected": "\u0995\u09c0",
+      "note": "Long and short i stay distinct by default."
+    },
+    {
+      "id": "vowel-length-on",
+      "input": "\u0995\u09c0",
+      "expected": "\u0995\u09bf",
+      "note": "Long i folds to short i when asked.",
+      "options": {
+        "vowelLength": true
+      }
+    },
+    {
+      "id": "khanda-already-normalized",
+      "input": "\u09b9\u09a0\u09be\u09a4\u09cd",
+      "expected": "\u09b9\u09a0\u09be\u09ce",
+      "note": "Search sees the normalized khanda ta, so \u09b9\u09a0\u09be\u09a4\u09cd matches \u09b9\u09a0\u09be\u09ce."
+    },
+    {
+      "id": "khanda-fold",
+      "input": "\u0989\u09ce\u09b8\u09ac",
+      "expected": "\u0989\u09a4\u09b8\u09ac",
+      "note": "Folding khanda ta to ta is opt-in.",
+      "options": {
+        "khandaTa": true
+      }
+    },
+    {
+      "id": "khanda-not-folded",
+      "input": "\u0989\u09ce\u09b8\u09ac",
+      "expected": "\u0989\u09ce\u09b8\u09ac",
+      "note": "By default \u09ce and \u09a4 do not match."
+    },
+    {
+      "id": "digits",
+      "input": "\u09e7\u09e8",
+      "expected": "12",
+      "note": "Bangla digits fold to ASCII."
+    },
+    {
+      "id": "digits-ascii",
+      "input": "12",
+      "expected": "12",
+      "note": "ASCII digits stay ASCII."
+    },
+    {
+      "id": "fullwidth-digits",
+      "input": "\uff11\uff12",
+      "expected": "12",
+      "note": "Fullwidth digits fold to ASCII."
+    },
+    {
+      "id": "devanagari-digit",
+      "input": "\u0967",
+      "expected": "1",
+      "note": "A Devanagari digit folds to ASCII."
+    },
+    {
+      "id": "danda",
+      "input": "\u09ac\u09be\u0982\u09b2\u09be\u0964",
+      "expected": "\u09ac\u09be\u0982\u09b2\u09be",
+      "note": "Dari is punctuation and is dropped."
+    },
+    {
+      "id": "latin-case-space",
+      "input": "  Part \n A  ",
+      "expected": "part a",
+      "note": "Latin case folds and whitespace collapses."
+    },
+    {
+      "id": "hello-bangla",
+      "input": "Hello, \u09ac\u09be\u0982\u09b2\u09be!",
+      "expected": "hello \u09ac\u09be\u0982\u09b2\u09be",
+      "note": "Comma and bang are dropped. The space between words stays."
+    },
+    {
+      "id": "hyphen",
+      "input": "\u09ac\u09be\u0982\u09b2\u09be-\u09a6\u09c7\u09b6",
+      "expected": "\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6",
+      "note": "A hyphen is punctuation."
+    },
+    {
+      "id": "nbsp",
+      "input": "\u0995\u00a0\u0995",
+      "expected": "\u0995 \u0995",
+      "note": "NBSP becomes an ordinary space."
+    },
+    {
+      "id": "joiners",
+      "input": "\u09b0\u200d\u09cd\u09af",
+      "expected": "\u09b0\u09cd\u09af",
+      "note": "ZWJ is removed, so \u09b0\u200d\u09cd\u09af and \u09b0\u09cd\u09af share a key."
+    },
+    {
+      "id": "nasals",
+      "input": "\u09ac\u09be\u09a3\u09bf\u099c\u09cd\u09af",
+      "expected": "\u09ac\u09be\u09a8\u09bf\u099c\u09cd\u09af",
+      "note": "\u09a3 folds to \u09a8 when asked.",
+      "options": {
+        "nasals": true
+      }
+    },
+    {
+      "id": "emoji-kept",
+      "input": "\u09b8\u09be\u09ac\u09be\u09b8 \ud83d\ude2a",
+      "expected": "\u09b8\u09be\u09ac\u09be\u09b8 \ud83d\ude2a",
+      "note": "Emoji is not punctuation and stays in the key."
+    },
+    {
+      "id": "keep-joiners",
+      "input": "\u09b0\u200d\u09cd\u09af",
+      "expected": "\u09b0\u200d\u09cd\u09af",
+      "note": "stripJoiners can be turned off.",
+      "options": {
+        "stripJoiners": false
+      }
+    },
+    {
+      "id": "so-70677462-default-na",
+      "input": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "expected": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "note": "Default searchKey does not fold \u09a8 and \u09a3, so \u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 stays distinct from \u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali"
+    },
+    {
+      "id": "so-70677462-default-nna",
+      "input": "\u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "expected": "\u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "note": "Default searchKey keeps U+09A3. This key is not the \u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 key. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali"
+    },
+    {
+      "id": "so-70677462-nasals-na",
+      "input": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "expected": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "note": "With nasals: true, U+09A8 is unchanged. The key matches the U+09A3 spelling. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali",
+      "options": {
+        "nasals": true
+      }
+    },
+    {
+      "id": "so-70677462-nasals-nna",
+      "input": "\u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "expected": "\u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0",
+      "note": "With nasals: true, U+09A3 folds to U+09A8, so \u09ae\u09a3\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 and \u09ae\u09a8\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0 share one key. https://stackoverflow.com/questions/70677462/unicode-text-normalization-in-bengali",
+      "options": {
+        "nasals": true
+      }
+    },
+    {
+      "id": "aice-yya-identifier-search",
+      "input": "\u09b0\u09be\u09df",
+      "expected": "\u09b0\u09be\u09df",
+      "note": "Default searchKey runs normalize first, so the U+09DF identifier is unchanged and matches the decomposed spelling. https://www.aice-lab.bd/posts/unicode-normalization-bengali-text-identifiers/"
+    },
+    {
+      "id": "aice-yya-identifier-decomposed-search",
+      "input": "\u09b0\u09be\u09af\u09bc",
+      "expected": "\u09b0\u09be\u09df",
+      "note": "Default searchKey of U+09AF U+09BC equals the U+09DF key. No nasal or sibilant fold is required. https://www.aice-lab.bd/posts/unicode-normalization-bengali-text-identifiers/"
+    }
+  ],
+  "graphemes": [
+    {
+      "id": "bangladesh",
+      "input": "\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6",
+      "expected": [
+        "\u09ac\u09be\u0982",
+        "\u09b2\u09be",
+        "\u09a6\u09c7",
+        "\u09b6"
+      ],
+      "note": "Matras and anusvara stay with their consonant."
+    },
+    {
+      "id": "khama",
+      "input": "\u0995\u09cd\u09b7\u09ae\u09be",
+      "expected": [
+        "\u0995\u09cd\u09b7",
+        "\u09ae\u09be"
+      ],
+      "note": "\u0995\u09cd\u09b7 is one cluster."
+    },
+    {
+      "id": "stri",
+      "input": "\u09b8\u09cd\u09a4\u09cd\u09b0\u09c0",
+      "expected": [
+        "\u09b8\u09cd\u09a4\u09cd\u09b0\u09c0"
+      ],
+      "note": "A three-consonant conjunct plus ii-kar is one cluster."
+    },
+    {
+      "id": "kssa-zwnj",
+      "input": "\u0995\u09cd\u200c\u09b7",
+      "expected": [
+        "\u0995\u09cd\u200c",
+        "\u09b7"
+      ],
+      "note": "ZWNJ is not InCB=Extend, so the conjunct breaks and the visible hasanta stays with the first consonant."
+    },
+    {
+      "id": "ya-phala-zwj",
+      "input": "\u09b0\u200d\u09cd\u09af",
+      "expected": [
+        "\u09b0\u200d\u09cd\u09af"
+      ],
+      "note": "\u09b0\u200d\u09cd\u09af is one cluster. ZWJ is InCB=Extend, so GB9c crosses it."
+    },
+    {
+      "id": "reph-ya",
+      "input": "\u09b0\u09cd\u09af",
+      "expected": [
+        "\u09b0\u09cd\u09af"
+      ],
+      "note": "Reph plus ya is one cluster."
+    },
+    {
+      "id": "ko",
+      "input": "\u0995\u09cb",
+      "expected": [
+        "\u0995\u09cb"
+      ],
+      "note": "A two-part vowel sign is one cluster."
+    },
+    {
+      "id": "digits",
+      "input": "\u09e7\u09e8",
+      "expected": [
+        "\u09e7",
+        "\u09e8"
+      ],
+      "note": "Each digit is its own cluster."
+    },
+    {
+      "id": "combining-acute",
+      "input": "a\u0301",
+      "expected": [
+        "a\u0301"
+      ],
+      "note": "A Latin combining mark stays with its base."
+    },
+    {
+      "id": "emoji-zwj",
+      "input": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+      "expected": [
+        "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
+      ],
+      "note": "An emoji ZWJ sequence is one cluster."
+    },
+    {
+      "id": "crlf",
+      "input": "\r\n",
+      "expected": [
+        "\r\n"
+      ],
+      "note": "CRLF is one cluster."
+    },
+    {
+      "id": "flag",
+      "input": "\ud83c\udde7\ud83c\udde9",
+      "expected": [
+        "\ud83c\udde7\ud83c\udde9"
+      ],
+      "note": "A flag is one pair of regional indicators."
+    },
+    {
+      "id": "latin-then-conjunct",
+      "input": "A\u0995\u09cd\u09b7",
+      "expected": [
+        "A",
+        "\u0995\u09cd\u09b7"
+      ],
+      "note": "A Latin letter does not join a following conjunct."
+    },
+    {
+      "id": "hothat",
+      "input": "\u09b9\u09a0\u09be\u09ce",
+      "expected": [
+        "\u09b9",
+        "\u09a0\u09be",
+        "\u09ce"
+      ],
+      "note": "Khanda ta is its own cluster."
+    },
+    {
+      "id": "kkhmo",
+      "input": "\u0995\u09cd\u09b7\u09cd\u09ae",
+      "expected": [
+        "\u0995\u09cd\u09b7\u09cd\u09ae"
+      ],
+      "note": "\u0995\u09cd\u09b7 plus hasanta plus ma is one cluster."
+    },
+    {
+      "id": "hangul",
+      "input": "\ud55c\uae00",
+      "expected": [
+        "\ud55c",
+        "\uae00"
+      ],
+      "note": "Hangul syllables stay intact."
+    },
+    {
+      "id": "sahityo",
+      "input": "\u09b8\u09be\u09b9\u09bf\u09a4\u09cd\u09af",
+      "expected": [
+        "\u09b8\u09be",
+        "\u09b9\u09bf",
+        "\u09a4\u09cd\u09af"
+      ],
+      "note": "Ya-phala closes the cluster."
+    },
+    {
+      "id": "reph-khanda",
+      "input": "\u09b0\u09cd\u09ce",
+      "expected": [
+        "\u09b0\u09cd",
+        "\u09ce"
+      ],
+      "note": "U+09CE is not InCB=Consonant, so reph and khanda ta are two clusters. This matches UAX #29."
+    }
+  ]
+}

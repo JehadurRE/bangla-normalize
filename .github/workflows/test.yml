@@ -1,0 +1,38 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  javascript:
+    name: bangla-normalize (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install and test
+        working-directory: packages/bangla-normalize
+        run: npm ci && npm test
+      - name: Build static demo
+        if: matrix.node == 22
+        run: |
+          npm ci --prefix demo
+          npm run build --prefix demo
+
+  dart:
+    name: bangla_normalize
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Test
+        working-directory: packages/bangla_normalize
+        run: dart test

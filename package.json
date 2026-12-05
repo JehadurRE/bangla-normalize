@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix packages/bangla-normalize && npm run build --prefix demo"
+  }
+}

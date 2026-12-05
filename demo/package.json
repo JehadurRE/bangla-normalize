@@ -1,0 +1,18 @@
+{
+  "name": "bangla-normalize-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/noto-serif-bengali": "^5.2.6",
+    "@fontsource/source-sans-3": "^5.2.5"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}
