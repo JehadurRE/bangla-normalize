@@ -7,4 +7,5 @@ void main() {
   print(normalize('রযে\u09BCছে'));
   print(searchKey('১২।'));
   print(graphemes('ক্ষমা'));
+  print(tokenize('কাটা। কোটা', const TokenizeOptions(fold: true)));
 }

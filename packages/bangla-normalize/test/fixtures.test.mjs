@@ -9,8 +9,9 @@ import * as esm from "../dist/esm/index.js";
 const require = createRequire(import.meta.url);
 const cjs = require("../dist/cjs/index.js");
 
-const fixturePath = join(dirname(fileURLToPath(import.meta.url)), "../../../fixtures/cases.json");
-const fixtures = JSON.parse(readFileSync(fixturePath, "utf8"));
+const fixtureDir = join(dirname(fileURLToPath(import.meta.url)), "../../../fixtures");
+const fixtures = JSON.parse(readFileSync(join(fixtureDir, "cases.json"), "utf8"));
+const tokenizeFixtures = JSON.parse(readFileSync(join(fixtureDir, "tokenize.json"), "utf8"));
 const builds = [
   ["esm", esm],
   ["cjs", cjs],
@@ -36,6 +37,12 @@ for (const [label, api] of builds) {
     });
   }
 
+  for (const item of tokenizeFixtures) {
+    test(`tokenize ${item.id} (${label})`, () => {
+      assert.deepEqual(api.tokenize(item.input, item.options), item.expected, item.note);
+    });
+  }
+
   for (const item of fixtures.graphemes) {
     test(`graphemes ${item.id} (${label})`, () => {
       const actual = api.graphemes(item.input);
@@ -51,6 +58,7 @@ for (const [label, api] of builds) {
     assert.throws(() => api.normalize(1), TypeError);
     assert.throws(() => api.searchKey(1), TypeError);
     assert.throws(() => api.graphemes(1), TypeError);
+    assert.throws(() => api.tokenize(1), TypeError);
     assert.throws(() => api.normalize("ক", { nukta: "maybe" }), TypeError);
   });
 }

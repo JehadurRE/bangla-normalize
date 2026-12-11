@@ -1,0 +1,205 @@
+[
+  {
+    "id": "matra-stays",
+    "input": "কাটা। কোটা॥ কাঁটা",
+    "expected": [
+      "কাটা",
+      "কোটা",
+      "কাঁটা"
+    ],
+    "note": "Dari and double dari split words. Vowel signs and candrabindu stay on the word, so the three are not the same token."
+  },
+  {
+    "id": "conjunct",
+    "input": "ক্ষমা ভালো",
+    "expected": [
+      "ক্ষমা",
+      "ভালো"
+    ],
+    "note": "Hasanta stays inside the word. This is a word split, not a grapheme split."
+  },
+  {
+    "id": "comma-and-newline",
+    "input": "কাটা,কোটা\nচা",
+    "expected": [
+      "কাটা",
+      "কোটা",
+      "চা"
+    ],
+    "note": "Comma and newline are boundaries even without a space."
+  },
+  {
+    "id": "colon-visarga",
+    "input": "দু:খ ভালো",
+    "expected": [
+      "দুঃখ",
+      "ভালো"
+    ],
+    "note": "normalize runs before the split, so দু:খ is one word."
+  },
+  {
+    "id": "digits-kept",
+    "input": "মূল্য ১২ টাকা",
+    "expected": [
+      "মূল্য",
+      "১২",
+      "টাকা"
+    ],
+    "note": "Bangla digits are a word when folding is off."
+  },
+  {
+    "id": "digits-folded",
+    "input": "মূল্য ১২ টাকা",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "মূল্য",
+      "12",
+      "টাকা"
+    ],
+    "note": "Folding uses searchKey, which maps Bangla digits to ASCII."
+  },
+  {
+    "id": "yya-parts",
+    "input": "রযে়ছে র\u09dfেছে",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "র\u09dfেছে",
+      "র\u09dfেছে"
+    ],
+    "note": "YA + nukta and U+09DF fold to the same key."
+  },
+  {
+    "id": "khanda-legacy",
+    "input": "হঠাত্‍ হঠাৎ",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "হঠাৎ",
+      "হঠাৎ"
+    ],
+    "note": "ত + hasanta + ZWJ and U+09CE fold together. The joiner is stripped only after normalize sees khanda ta."
+  },
+  {
+    "id": "zwj-ya",
+    "input": "র্‍যাকেট র্যাকেট",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "র্যাকেট",
+      "র্যাকেট"
+    ],
+    "note": "A ZWJ beside hasanta does not make a different search key."
+  },
+  {
+    "id": "zwnj-conjunct",
+    "input": "ক্‌ষ ক্ষ",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "ক্ষ",
+      "ক্ষ"
+    ],
+    "note": "An explicit hasanta (ZWNJ) is kept by normalize and removed by searchKey."
+  },
+  {
+    "id": "chandrabindu-kept",
+    "input": "কাঁটা কাটা",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "কাঁটা",
+      "কাটা"
+    ],
+    "note": "Candrabindu stays unless foldChandrabindu is set."
+  },
+  {
+    "id": "chandrabindu-folded",
+    "input": "কাঁটা",
+    "options": {
+      "fold": true,
+      "foldChandrabindu": true
+    },
+    "expected": [
+      "কাটা"
+    ],
+    "note": "foldChandrabindu drops U+0981 after the search key is built."
+  },
+  {
+    "id": "nasals-off",
+    "input": "মণীন্দ্র মনীন্দ্র",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "মণীন্দ্র",
+      "মনীন্দ্র"
+    ],
+    "note": "ণ and ন stay different letters, same as searchKey."
+  },
+  {
+    "id": "nasals-on",
+    "input": "মণীন্দ্র",
+    "options": {
+      "fold": true,
+      "search": {
+        "nasals": true
+      }
+    },
+    "expected": [
+      "মনীন্দ্র"
+    ],
+    "note": "The search.nasals flag is the searchKey nasal fold."
+  },
+  {
+    "id": "mixed-english",
+    "input": "Fresh কাটা, USB কেবল।",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "fresh",
+      "কাটা",
+      "usb",
+      "কেবল"
+    ],
+    "note": "Latin words are lowercased and kept. Bangla words are not dropped."
+  },
+  {
+    "id": "iphone",
+    "input": "iPhone কভার",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "iphone",
+      "কভার"
+    ],
+    "note": "ASCII case folds. The Bangla word is unchanged."
+  },
+  {
+    "id": "empty",
+    "input": "  । , ",
+    "expected": [],
+    "note": "Punctuation and whitespace produce no words."
+  },
+  {
+    "id": "latin-mark",
+    "input": "café চাল",
+    "options": {
+      "fold": true
+    },
+    "expected": [
+      "café",
+      "চাল"
+    ],
+    "note": "A Latin combining mark stays on the letter instead of splitting it."
+  }
+]

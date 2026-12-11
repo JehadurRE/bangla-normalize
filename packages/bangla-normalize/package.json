@@ -1,13 +1,17 @@
 {
   "name": "bangla-normalize",
-  "version": "0.1.0",
-  "description": "Bangla (Bengali) Unicode normalizer: orthography, search keys, and grapheme clusters. NFC is not enough for য়, ড়, ঢ়, khanda ta, or vowel-sign order.",
+  "version": "0.2.0",
+  "description": "Bangla (Bengali) Unicode normalizer and search tokenizer. Orthography, search keys, grapheme clusters, and adapters for Orama, Lunr, MiniSearch, FlexSearch, and SQLite FTS5.",
   "keywords": [
     "bangla",
     "bengali",
     "unicode",
     "normalize",
     "search",
+    "full-text-search",
+    "fts5",
+    "orama",
+    "lunr",
     "nfc",
     "grapheme"
   ],
@@ -34,21 +38,66 @@
       "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
+    },
+    "./orama": {
+      "types": "./dist/esm/orama.d.ts",
+      "import": "./dist/esm/orama.js",
+      "require": "./dist/cjs/orama.js"
+    },
+    "./lunr": {
+      "types": "./dist/esm/lunr.d.ts",
+      "import": "./dist/esm/lunr.js",
+      "require": "./dist/cjs/lunr.js"
+    },
+    "./minisearch": {
+      "types": "./dist/esm/minisearch.d.ts",
+      "import": "./dist/esm/minisearch.js",
+      "require": "./dist/cjs/minisearch.js"
+    },
+    "./flexsearch": {
+      "types": "./dist/esm/flexsearch.d.ts",
+      "import": "./dist/esm/flexsearch.js",
+      "require": "./dist/cjs/flexsearch.js"
+    },
+    "./sqlite": {
+      "types": "./dist/esm/sqlite.d.ts",
+      "import": "./dist/esm/sqlite.js",
+      "require": "./dist/cjs/sqlite.js"
     }
   },
   "files": [
     "dist",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "npm run build && node --test test/fixtures.test.mjs",
-    "prepublishOnly": "npm run build && node --test test/fixtures.test.mjs",
-    "typecheck": "tsc -p tsconfig.esm.json --noEmit && tsc -p tsconfig.cjs.json --noEmit"
+    "test": "npm run build && node --test test/fixtures.test.mjs && vitest run",
+    "prepublishOnly": "npm run build && node --test test/fixtures.test.mjs && vitest run",
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit && tsc -p tsconfig.cjs.json --noEmit",
+    "bench": "node bench/search.mjs"
+  },
+  "peerDependencies": {
+    "@orama/orama": "^3.1.0",
+    "flexsearch": "^0.7.0",
+    "lunr": "^2.3.9",
+    "minisearch": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@orama/orama": { "optional": true },
+    "flexsearch": { "optional": true },
+    "lunr": { "optional": true },
+    "minisearch": { "optional": true }
   },
   "devDependencies": {
+    "@orama/orama": "^3.1.18",
     "@types/node": "^22.10.2",
-    "typescript": "^5.7.2"
+    "better-sqlite3": "^11.10.0",
+    "flexsearch": "^0.7.43",
+    "lunr": "2.3.9",
+    "minisearch": "^7.1.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
   }
 }

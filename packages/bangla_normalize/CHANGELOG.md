@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- `tokenize` splits on whitespace and punctuation, including dari, and keeps vowel signs, hasanta, nukta, and conjuncts inside the word.
+- Pass `TokenizeOptions(fold: true)` to run each word through `searchKey`. Candrabindu stays unless `foldChandrabindu` is set.
+
 ## 0.1.1
 
 - No behavior change.
