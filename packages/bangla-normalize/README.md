@@ -2,6 +2,19 @@
 
 Bangla (Bengali) Unicode normalizer and search tokenizer for Node 20+. Orthography, search keys, grapheme clusters, and adapters for Orama, Lunr, MiniSearch, FlexSearch, and SQLite FTS5. NFC is not enough for য়, ড়, ঢ়, khanda ta, or vowel-sign order.
 
+[![npm](https://img.shields.io/npm/v/bangla-normalize?style=flat)](https://www.npmjs.com/package/bangla-normalize)
+[![CI](https://img.shields.io/github/actions/workflow/status/JehadurRE/bangla-normalize/test.yml?branch=main&label=CI&style=flat)](https://github.com/JehadurRE/bangla-normalize/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/github/license/JehadurRE/bangla-normalize?style=flat)](https://github.com/JehadurRE/bangla-normalize/blob/main/LICENSE)
+[![Live Playground](https://img.shields.io/badge/Live_Playground-online-0f5c48?style=flat)](https://bangla-normalize.vercel.app)
+
+![Before and after bangla-normalize. Equality: রয়েছে with composed য় (U+09DF) and the NFC spelling (U+09AF U+09BC) fails === and a unique index before normalize, and matches after. Search: querying কাটা returns 0 results in Orama 3.1 and Lunr 2.3 before and an exact match after; SQLite FTS5 also returns কোটা and কাঁটা before, and only কাটা after bangla-normalize/sqlite.](https://raw.githubusercontent.com/JehadurRE/bangla-normalize/main/docs/images/before-after-problem.png)
+
+## Live playground
+
+[![Playground: রযে়ছে normalizes to রয়েছে, with the search key and graphemes beside the NFC spelling, and the two spellings match after normalize.](https://raw.githubusercontent.com/JehadurRE/bangla-normalize/main/docs/images/playground-screenshot.png)](https://bangla-normalize.vercel.app)
+
+The [live playground](https://bangla-normalize.vercel.app) runs `normalize`, `searchKey`, and `graphemes` in the browser.
+
 ```bash
 npm install bangla-normalize
 ```
@@ -46,6 +59,8 @@ CommonJS loads `dist/cjs/index.js`. ESM and TypeScript types load from `dist/esm
 Orama 3.1 and Lunr 2.3 return no Bengali hits by default. SQLite FTS5 `unicode61` splits on vowel signs, so কাটা also matches কোটা and কাঁটা. MiniSearch and FlexSearch keep the vowel signs and still miss য়, legacy khanda ta, ZWJ, and `৫০০` versus `500`. These adapters fold with `searchKey`. The engines are optional peers. This package has no runtime dependency.
 
 Measured 11 December 2026, Node 22.24.0, macro-average over 50 documents and 23 queries. Precision is 0 when a query returns nothing. Bengali columns are the 17 Bengali-script queries. The ASCII query `500` is only in the all-query columns. `npm run bench` reprints this. node:sqlite (SQLite 3.54.1) scored the same as better-sqlite3.
+
+![Bengali recall before and after bangla-normalize. Orama 3.1.18 and Lunr 2.3.9 go from 0% to 100%. MiniSearch 7.2.0 and FlexSearch 0.7.43 go from 76% to 100%. SQLite FTS5 3.49.2 recall goes from 82% to 100%, and its Bengali precision goes from 77% to 100%.](https://raw.githubusercontent.com/JehadurRE/bangla-normalize/main/docs/images/benchmark-chart.png)
 
 | Engine | Config | Recall | Precision | Bengali recall | Bengali precision | English recall | English precision |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
