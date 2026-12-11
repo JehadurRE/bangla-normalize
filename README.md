@@ -11,7 +11,7 @@ Author: Md. Jehadur Rahman Emran. License: MIT, copyright 2026.
 
 Two strings can look like the same Bangla word and still fail `===`, a database unique index, or a search. NFC does not close the gap: য়, ড়, and ঢ় are composition exclusions, vowel signs of combining class 0 stay in the order they were typed, legacy khanda ta (`ত` + hasanta + ZWJ) is not ৎ, and a stray ZWJ or ZWNJ changes the bytes without changing the letters. `normalize` picks one storage form. `searchKey` is a separate, lossy key for lookup. `graphemes` splits on clusters so a conjunct is not cut in half.
 
-A static playground in [`demo/`](demo/) runs all three in the browser. `npm run build` at the repo root builds the library and the site. On Vercel the root [`vercel.json`](vercel.json) does that and publishes `demo/dist`.
+A static playground in [`demo/`](demo/) runs all three in the browser. `npm run build` at the repo root builds the library and the site. On Vercel, [`vercel.json`](vercel.json) runs [`scripts/vercel.sh`](scripts/vercel.sh) and publishes `demo/dist`. That install omits the library's devDependencies. `better-sqlite3` is only used by the FTS5 tests and the bench, and 11.10.0 cannot build on the project's Node 26. The deploy compiles the library with the TypeScript version pinned in the lockfile. GitHub Actions still installs the full devDependencies and runs the tests.
 
 ## Install
 
