@@ -5,7 +5,7 @@ Two libraries, one set of fixtures:
 - [`packages/bangla-normalize`](packages/bangla-normalize) — TypeScript, ESM and CommonJS, for Node 20+.
 - [`packages/bangla_normalize`](packages/bangla_normalize) — pure Dart, no Flutter dependency.
 
-Both expose `normalize`, `searchKey`, and `graphemes`. Source: [github.com/JehadurRE/bangla-normalize](https://github.com/JehadurRE/bangla-normalize). The Dart package is 0.1.1. The JavaScript package is 0.1.0.
+Both expose `normalize`, `searchKey`, `graphemes`, and `tokenize`. The JavaScript package also has search adapters for Orama, Lunr, MiniSearch, FlexSearch, and SQLite FTS5. Source: [github.com/JehadurRE/bangla-normalize](https://github.com/JehadurRE/bangla-normalize). The Dart package is 0.2.0. The JavaScript package is 0.2.0.
 
 Author: Md. Jehadur Rahman Emran. License: MIT, copyright 2026.
 
@@ -22,11 +22,12 @@ npm install bangla-normalize
 ```
 
 ```js
-import { graphemes, normalize, searchKey } from "bangla-normalize";
+import { graphemes, normalize, searchKey, tokenize } from "bangla-normalize";
 
 normalize("রযে\u09BCছে"); // রয়েছে
 searchKey("১২।");          // "12"
 graphemes("ক্ষমা");        // ["ক্ষ", "মা"]
+tokenize("কাটা। কোটা", { fold: true }); // ["কাটা", "কোটা"]
 ```
 
 Until then, build it from this repo:
@@ -44,7 +45,7 @@ Dart (after the pub.dev package is published):
 
 ```yaml
 dependencies:
-  bangla_normalize: ^0.1.0
+  bangla_normalize: ^0.2.0
 ```
 
 From git today:
@@ -120,14 +121,18 @@ Those four letter folds are off by default so a search key still means “the sa
 TypeScript:
 
 ```ts
-import { graphemes, normalize, searchKey } from "bangla-normalize";
+import { graphemes, normalize, searchKey, tokenize } from "bangla-normalize";
 
 normalize("রযে\u09BCছে");          // রয়েছে
 normalize("হঠাত\u09CD");           // হঠাৎ
 searchKey("হঠাত\u09CD") === searchKey("হঠাৎ");
 searchKey("শিক্ষক", { sibilants: true }); // সিক্সক
 graphemes("স্ত্রী");               // ["স্ত্রী"]
+tokenize("কাটা। কোটা কাঁটা");      // ["কাটা", "কোটা", "কাঁটা"]
+tokenize("রযে\u09BCছে", { fold: true }); // ["রয়েছে"]
 ```
+
+`tokenize(text)` splits on whitespace and punctuation, including dari (। U+0964) and double dari (॥ U+0965). Vowel signs, hasanta, nukta, and conjuncts stay inside the word, and Bangla digits stay with the number. Latin letters stay with the English word. The string is normalized before the split, so `দু:খ` is one word. `fold: true` runs each word through `searchKey`. Candrabindu stays unless `foldChandrabindu` is set. The `search` object is `SearchKeyOptions`, so `{ search: { nasals: true } }` folds ণ to ন.
 
 `npm run build` compiles `src/` twice with `tsc`: ESM and type declarations in `dist/esm/`, CommonJS in `dist/cjs/`. `package.json` `exports` points `import` at the ESM build and `require` at the CommonJS build. There are no runtime dependencies.
 
@@ -140,9 +145,141 @@ normalize("রযে\u09BCছে");
 normalize("হঠাত\u09CD");
 searchKey("শিক্ষক", const SearchKeyOptions(sibilants: true));
 graphemes("স্ত্রী");
+tokenize("কাটা। কোটা", const TokenizeOptions(fold: true));
 ```
 
-The options objects are the one place the signatures differ, because a Dart options class is a better fit than a stringly-typed map. The three entry points and the defaults are the same.
+The options objects are the one place the signatures differ, because a Dart options class is a better fit than a stringly-typed map. The entry points and the defaults are the same.
+
+## Search
+
+বাংলা পূর্ণপাঠ অনুসন্ধানে ডিফল্ট টোকেনাইজার প্রায়ই মাত্রা, হসন্ত ও নুক্তাকে শব্দ থেকে আলাদা করে। ফলে «কাটা» খুঁজলে «কোটা» ও «কাঁটা» ভুল করে উঠে আসে, আবার কোনো কোনো ইঞ্জিনে বাংলা শব্দে একটিও ফল আসে না। য় (U+09DF ও য+়), খণ্ড ত, এবং ZWJ/ZWNJ-এর বানানভেদও মেলানো হয় না। `tokenize` সেই চিহ্নগুলো শব্দের ভিতরে রাখে এবং আগের `normalize` ও `searchKey` দিয়ে ইউনিকোড ভেদ ভাঁজ করে, তাই সঠিক নথিটিই মেলে।
+
+Orama 3.1 and Lunr 2.3 return no hits for a Bengali query. Orama's English splitter keeps a short Latin set, so a Bangla word produces no tokens. Lunr's trimmer uses `\W`, which deletes every Bangla letter, and the Porter stemmer then has nothing left. SQLite FTS5 `unicode61` treats vowel signs and hasanta as separators, so কাটা, কোটা, and কাঁটা fall apart into the same consonants and match each other. চাঁদ matches চাদ for the same reason. য় versus য plus a nukta, legacy khanda ta (`ত` + hasanta + ZWJ), and a ZWJ inside র‍্য do not match as whole words. MiniSearch and FlexSearch keep the vowel signs, so কাটা stays distinct from কোটা, and still miss those variant spellings and `৫০০` versus `500`.
+
+The adapters fold with `searchKey`. কাটা, কোটা, and কাঁটা stay three keys. Candrabindu, ণ/ন, শ/ষ/স, and vowel length stay distinct unless you ask. Mixed Bangla and English stays searchable: Latin words are lowercased, not stemmed. The search engines are optional peers. The package itself has no runtime dependency.
+
+Measured 11 December 2026, Node 22.24.0, macro-average over 50 documents and 23 queries (17 Bengali-script, 5 English, 1 ASCII digit). Each query counts equally. Precision is 0 when a query returns nothing. The Bengali columns omit the ASCII query `500`, which is why Orama and Lunr are 0.00 there and not in the all-query columns: English still matches, and `500` finds the Latin price while missing `৫০০`. `npm run bench` in `packages/bangla-normalize` reprints the table. node:sqlite (SQLite 3.54.1) scored the same as better-sqlite3.
+
+| Engine | Config | Recall | Precision | Bengali recall | Bengali precision | English recall | English precision |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Orama 3.1.18 | default | 0.24 | 0.26 | 0.00 | 0.00 | 1.00 | 1.00 |
+| Orama 3.1.18 | bangla-normalize | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Lunr 2.3.9 | default | 0.24 | 0.26 | 0.00 | 0.00 | 1.00 | 1.00 |
+| Lunr 2.3.9 | bangla-normalize | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| MiniSearch 7.2.0 | default | 0.80 | 1.00 | 0.76 | 1.00 | 1.00 | 1.00 |
+| MiniSearch 7.2.0 | bangla-normalize | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| FlexSearch 0.7.43 | default | 0.80 | 1.00 | 0.76 | 1.00 | 1.00 | 1.00 |
+| FlexSearch 0.7.43 | bangla-normalize | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| SQLite FTS5 3.49.2 | default | 0.85 | 0.83 | 0.82 | 0.77 | 1.00 | 1.00 |
+| SQLite FTS5 3.49.2 | bangla-normalize | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+### Orama
+
+Do not pass `language` as well. Orama rejects a custom tokenizer combined with a language name.
+
+```js
+import { create, insert, search } from "@orama/orama";
+import { oramaTokenizer } from "bangla-normalize/orama";
+
+const db = await create({
+  schema: { title: "string" },
+  components: { tokenizer: oramaTokenizer() },
+});
+
+await insert(db, { title: "কাটা মাছ" });
+await insert(db, { title: "কোটা জামা" });
+const found = await search(db, { term: "কাটা" });
+```
+
+`oramaTokenizer({ foldChandrabindu: true, search: { nasals: true } })` turns those folds on.
+
+### Lunr
+
+Lunr 2.3 indexes with the builder's tokenizer and parses queries with `lunr.tokenizer` on the module. The plugin replaces both, and it removes the trimmer and the Porter stemmer so a Bangla token is not deleted. English is lowercased and not stemmed.
+
+```js
+import lunr from "lunr";
+import { banglaLunr } from "bangla-normalize/lunr";
+
+const idx = lunr(function () {
+  this.use(banglaLunr(lunr));
+  this.ref("id");
+  this.field("title");
+  this.add({ id: "1", title: "কাটা মাছ" });
+});
+
+idx.search("কাটা");
+```
+
+### MiniSearch
+
+```js
+import MiniSearch from "minisearch";
+import { miniSearchOptions } from "bangla-normalize/minisearch";
+
+const mini = new MiniSearch({
+  fields: ["title"],
+  storeFields: ["title"],
+  ...miniSearchOptions(),
+});
+
+mini.addAll([{ id: 1, title: "কাটা মাছ" }]);
+mini.search("কাটা");
+```
+
+### FlexSearch
+
+The encoder returns whole words, so the index mode is `strict`. FlexSearch 0.7 exposes `Index` on the default export.
+
+```js
+import FlexSearch from "flexsearch";
+import { flexsearchOptions } from "bangla-normalize/flexsearch";
+
+const index = new FlexSearch.Index(flexsearchOptions());
+index.add("1", "কাটা মাছ");
+index.search("কাটা");
+```
+
+### SQLite FTS5
+
+A custom FTS5 tokenizer has to be C. This helper stays in JavaScript: it writes a folded token string into its own column, and the query is the same string with each word quoted. `doc_id` is stored and not tokenized, so the raw title cannot be fragmented beside the folded column. The same SQL works with better-sqlite3, node:sqlite, sql.js, and D1.
+
+```js
+import { fts5CreateTable, fts5Index, fts5Query } from "bangla-normalize/sqlite";
+
+db.exec(`
+  CREATE TABLE docs (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL
+  );
+`);
+db.exec(fts5CreateTable("docs_fts"));
+
+const title = "কাটা মাছ";
+const body = "আজকের বাজার";
+db.prepare("INSERT INTO docs (title, body) VALUES (?, ?)").run(title, body);
+db.prepare("INSERT INTO docs_fts (doc_id, tokens) VALUES (?, ?)").run(
+  "1",
+  fts5Index(`${title}\n${body}`),
+);
+
+db.prepare("SELECT doc_id FROM docs_fts WHERE docs_fts MATCH ?").all(fts5Query("কাটা"));
+```
+
+`fts5CreateTable("docs_fts")` is:
+
+```sql
+CREATE VIRTUAL TABLE docs_fts USING fts5(
+  doc_id UNINDEXED,
+  tokens,
+  tokenize = "unicode61 categories 'L* N* Co M*'"
+);
+```
+
+`M*` keeps vowel signs, hasanta, nukta, and candrabindu inside the token. `remove_diacritics` only folds Latin accents, so it is left alone. `fts5Query` returns `""` when the text has no words; do not pass that to `MATCH`.
+
+The Dart package has the same `tokenize` for a search index you build yourself. The engine adapters are JavaScript.
 
 ## Tests
 
@@ -153,7 +290,10 @@ JavaScript, from `packages/bangla-normalize`:
 ```bash
 npm ci
 npm test
+npm run bench
 ```
+
+`npm test` builds, runs the shared fixtures against the ESM and CommonJS builds, and runs the Vitest search suite (Orama, Lunr, MiniSearch, FlexSearch, and SQLite). `npm run bench` reprints the recall and precision table.
 
 Dart, from `packages/bangla_normalize` (Dart 3.3+):
 
@@ -179,7 +319,7 @@ Checked 3 December 2026.
 
 [bnunicodenormalizer](https://pypi.org/project/bnunicodenormalizer/) is a Python package on PyPI for Bangla Unicode normalisation.
 
-This project adds a pure Dart package, one fixture file that both languages must pass, and conservative `searchKey` defaults (ন/ণ, শ/ষ/স, vowel length, and ৎ→ত stay off unless asked). The Dart package is 0.1.1. The JavaScript package is 0.1.0.
+This project adds a pure Dart package, one fixture file that both languages must pass, and conservative `searchKey` defaults (ন/ণ, শ/ষ/স, vowel length, and ৎ→ত stay off unless asked). The Dart package is 0.2.0. The JavaScript package is 0.2.0.
 
 ## Limits
 
@@ -194,6 +334,7 @@ These are real gaps, not a disguised roadmap.
 - Several different vowel signs on one consonant are ordered and de-duplicated. They are not rejected.
 - Reph + khanda ta (`র্ৎ`) is two grapheme clusters. U+09CE is not `InCB=Consonant`, so GB9c does not join it. `Intl.Segmenter` splits it the same way.
 - Other scripts are passed through. A decomposed Latin letter is not recomposed, and Assamese ৰ / ৱ are not folded to র / ব.
-- There is no dictionary spelling correction.
+- There is no dictionary spelling correction. The search adapters do not stem. ণ/ন, শ/ষ/স, vowel length, and candrabindu stay distinct unless the option is on.
+- SQLite FTS5 still splits on an apostrophe or a hyphen. The `categories 'L* N* Co M*'` clause is what keeps a Bangla vowel sign inside the token. Variant spellings match only after `fts5Index` and `fts5Query`.
 
 The behaviour was checked against the Unicode Standard (section 12.2 and UAX #15) and UAX #29. Public bug reports from other Bangla normalizers were used only as extra inputs (ya-phala must survive, joiner stacks must not throw, emoji and Latin text must stay). Their implementations were not copied.

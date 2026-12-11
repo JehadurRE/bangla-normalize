@@ -44,6 +44,21 @@ void main() {
     });
   }
 
+  final tokenizeFixtures =
+      jsonDecode(_fixtureNamed('tokenize.json').readAsStringSync())
+          as List<dynamic>;
+  for (final raw in tokenizeFixtures) {
+    final item = raw as Map<String, dynamic>;
+    test('tokenize ${item['id']}', () {
+      expect(
+        tokenize(item['input'] as String,
+            _tokenizeOptions(item['options'] as Map<String, dynamic>?)),
+        (item['expected'] as List<dynamic>).cast<String>(),
+        reason: item['note'] as String?,
+      );
+    });
+  }
+
   test('unicode property sanity', () {
     expect(gcb(0x09cd), gcbExtend);
     expect(incb(0x09cd), incbLinker);
@@ -78,22 +93,35 @@ SearchKeyOptions? _searchOptions(Map<String, dynamic>? raw) {
   );
 }
 
-File _fixtureFile() {
+TokenizeOptions? _tokenizeOptions(Map<String, dynamic>? raw) {
+  if (raw == null) return null;
+  bool flag(String key, bool fallback) =>
+      raw[key] is bool ? raw[key] as bool : fallback;
+  return TokenizeOptions(
+    fold: flag('fold', false),
+    foldChandrabindu: flag('foldChandrabindu', false),
+    search: _searchOptions(raw['search'] as Map<String, dynamic>?) ??
+        const SearchKeyOptions(),
+  );
+}
+
+File _fixtureFile() => _fixtureNamed('cases.json');
+
+File _fixtureNamed(String name) {
   final candidates = [
-    File('../../fixtures/cases.json'),
-    File('fixtures/cases.json'),
+    File('../../fixtures/$name'),
+    File('fixtures/$name'),
   ];
   for (final file in candidates) {
     if (file.existsSync()) return file;
   }
   var dir = File(Platform.script.toFilePath()).parent;
   for (var i = 0; i < 6; i++) {
-    final candidate = File('${dir.path}/fixtures/cases.json');
+    final candidate = File('${dir.path}/fixtures/$name');
     if (candidate.existsSync()) return candidate;
     final parent = dir.parent;
     if (parent.path == dir.path) break;
     dir = parent;
   }
-  throw StateError(
-      'fixtures/cases.json not found from ${Directory.current.path}');
+  throw StateError('fixtures/$name not found from ${Directory.current.path}');
 }

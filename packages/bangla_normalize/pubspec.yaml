@@ -3,7 +3,7 @@ description: >-
   Bangla (Bengali) Unicode normalizer. Recomposes য়/ড়/ঢ়, fixes vowel-sign
   and hasanta sequences that NFC leaves alone, and builds search keys and
   grapheme clusters.
-version: 0.1.1
+version: 0.2.0
 repository: https://github.com/JehadurRE/bangla-normalize
 homepage: https://github.com/JehadurRE/bangla-normalize
 issue_tracker: https://github.com/JehadurRE/bangla-normalize/issues

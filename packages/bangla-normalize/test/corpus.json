@@ -1,0 +1,403 @@
+{
+  "docs": [
+    {
+      "id": "kata-fish",
+      "text": "আজকের বাজারে কাটা মাছের দাম বে\u09dcেছে।"
+    },
+    {
+      "id": "kata-cut",
+      "text": "রান্নাঘরে সবজি কাটা শেষ হ\u09dfেছে।"
+    },
+    {
+      "id": "mixed-kata",
+      "text": "Fresh কাটা সবজি same-day delivery."
+    },
+    {
+      "id": "kota-dress",
+      "text": "নতুন কোটা জামা দোকানে সাজানো।"
+    },
+    {
+      "id": "kanta-wire",
+      "text": "বাগানের চারপাশে কাঁটা তারের বে\u09dcা।"
+    },
+    {
+      "id": "kanta-thorn",
+      "text": "গোলাপের কাঁটা হাতে ফুটেছে।"
+    },
+    {
+      "id": "taka-book",
+      "text": "এই উপন্যাসের মূল্য মাত্র পাঁচশ টাকা।"
+    },
+    {
+      "id": "price-bn",
+      "text": "চালের বস্তা ৫০০ টাকা।"
+    },
+    {
+      "id": "price-ascii",
+      "text": "চালের বস্তা 500 টাকা।"
+    },
+    {
+      "id": "basmati",
+      "text": "Basmati চাল পাঁচ কেজি প্যাকেট।"
+    },
+    {
+      "id": "usb",
+      "text": "USB কেবল দুই মিটার লম্বা।"
+    },
+    {
+      "id": "cable-only",
+      "text": "ল্যাম্পের কেবল বদলাতে হবে।"
+    },
+    {
+      "id": "iphone",
+      "text": "iPhone কভার স্বচ্ছ প্লাস্টিকের।"
+    },
+    {
+      "id": "tea",
+      "text": "সিলেটের চা পাতা সকালের নাস্তা\u09df।"
+    },
+    {
+      "id": "hilsa",
+      "text": "পদ্মার ইলিশ ভাজা রবিবারের মেনু।"
+    },
+    {
+      "id": "mustard",
+      "text": "সরিষার তেল ঘানিভাঙা।"
+    },
+    {
+      "id": "mango",
+      "text": "রাজশাহীর আম মৌসুমে পাকে।"
+    },
+    {
+      "id": "nazir",
+      "text": "নাজিরশাইল চালের ভাত রান্না হ\u09dfেছে।"
+    },
+    {
+      "id": "monindra",
+      "text": "মনীন্দ্র নগরের স্কুল মাঠে খেলা হ\u09df।"
+    },
+    {
+      "id": "moni-nna",
+      "text": "মণীন্দ্র চন্দ্র একটি পুরনো উপন্যাসের চরিত্র।"
+    },
+    {
+      "id": "rabindra",
+      "text": "রবীন্দ্রনাথের গান সন্ধ্যা\u09df বাজে।"
+    },
+    {
+      "id": "nazrul",
+      "text": "কাজী নজরুল ইসলামের কবিতা জেগে আছে।"
+    },
+    {
+      "id": "lalon",
+      "text": "লালনের গান গ্রামের হাটে শোনা যা\u09df।"
+    },
+    {
+      "id": "rokeya",
+      "text": "বেগম রোকে\u09dfা মে\u09dfেদের প\u09dcালেখা নি\u09dfে লিখেছেন।"
+    },
+    {
+      "id": "jasim",
+      "text": "জসীমউদ্দীনের নকশী কাঁথার মাঠ গ্রামবাংলার গল্প।"
+    },
+    {
+      "id": "jibanananda",
+      "text": "জীবনানন্দের বনলতা সেন নদীর কথা বলে।"
+    },
+    {
+      "id": "ache",
+      "text": "নদীর পা\u09dcে একটি পুরনো ঘর র\u09dfেছে।"
+    },
+    {
+      "id": "ache-parts",
+      "text": "নদীর পা\u09dcে একটি নৌকা রযে়ছে।"
+    },
+    {
+      "id": "acho",
+      "text": "তুমি এখনো র\u09dfেছ।"
+    },
+    {
+      "id": "khanda",
+      "text": "বিকেলে হঠাৎ বৃষ্টি নামল শহরে।"
+    },
+    {
+      "id": "khanda-legacy",
+      "text": "বিকেলে হঠাত্‍ বৃষ্টি নামল গ্রামে।"
+    },
+    {
+      "id": "racket",
+      "text": "খেলার র্যাকেট ব্যাগে রাখা।"
+    },
+    {
+      "id": "racket-zwj",
+      "text": "সে একটি র্‍যাকেট কিনেছে।"
+    },
+    {
+      "id": "somoy",
+      "text": "ঠিক সম\u09df ফেরি ছা\u09dcে।"
+    },
+    {
+      "id": "somoy-parts",
+      "text": "ঠিক সময় ফেরি ছা\u09dcে।"
+    },
+    {
+      "id": "chandrabindu",
+      "text": "আকাশে চাঁদ উঠেছে আজ।"
+    },
+    {
+      "id": "chad",
+      "text": "গ্রামের চাদ হাটে ভি\u09dc।"
+    },
+    {
+      "id": "purnima",
+      "text": "পূর্ণিমার রাত শান্ত।"
+    },
+    {
+      "id": "rain",
+      "text": "সকাল থেকে মেঘ করে আছে, বিকেলের দিকে ঝ\u09dc হতে পারে।"
+    },
+    {
+      "id": "bus",
+      "text": "ঢাকা থেকে চট্টগ্রামের বাস রাত দশটা\u09df ছা\u09dcে।"
+    },
+    {
+      "id": "market",
+      "text": "নিউমার্কেটের ফুটপাতে বই\u09dfের দোকান খোলা।"
+    },
+    {
+      "id": "school",
+      "text": "প্রাথমিক বিদ্যাল\u09dfে নতুন বছরের ক্লাস শুরু।"
+    },
+    {
+      "id": "river",
+      "text": "মেঘনার পা\u09dcে জেলেরা জাল ফেলছে।"
+    },
+    {
+      "id": "cricket",
+      "text": "আজকের ম্যাচে বাংলাদেশ জিতেছে।"
+    },
+    {
+      "id": "hospital",
+      "text": "জেলা হাসপাতালে জরুরি বিভাগ খোলা।"
+    },
+    {
+      "id": "book",
+      "text": "পাবলিক লাইব্রেরিতে ইংরেজি English বই আছে।"
+    },
+    {
+      "id": "mobile",
+      "text": "নতুন সিম কার্ড কিনতে দোকানে যেতে হবে।"
+    },
+    {
+      "id": "winter",
+      "text": "পৌষের সকালে কু\u09dfাশা ঘন থাকে।"
+    },
+    {
+      "id": "sweets",
+      "text": "রোজার ইফতারে বেগুনি আর পিঁ\u09dfাজু।"
+    },
+    {
+      "id": "city",
+      "text": "রাজধানীতে বৃষ্টির পর যানজট বে\u09dcেছে।"
+    }
+  ],
+  "queries": [
+    {
+      "id": "kata",
+      "text": "কাটা",
+      "script": "bn",
+      "relevant": [
+        "kata-fish",
+        "kata-cut",
+        "mixed-kata"
+      ]
+    },
+    {
+      "id": "kota",
+      "text": "কোটা",
+      "script": "bn",
+      "relevant": [
+        "kota-dress"
+      ]
+    },
+    {
+      "id": "kanta",
+      "text": "কাঁটা",
+      "script": "bn",
+      "relevant": [
+        "kanta-wire",
+        "kanta-thorn"
+      ]
+    },
+    {
+      "id": "monindra",
+      "text": "মনীন্দ্র",
+      "script": "bn",
+      "relevant": [
+        "monindra"
+      ]
+    },
+    {
+      "id": "moni-nna",
+      "text": "মণীন্দ্র",
+      "script": "bn",
+      "relevant": [
+        "moni-nna"
+      ]
+    },
+    {
+      "id": "ache",
+      "text": "র\u09dfেছে",
+      "script": "bn",
+      "relevant": [
+        "ache",
+        "ache-parts"
+      ]
+    },
+    {
+      "id": "ache-parts",
+      "text": "রযে়ছে",
+      "script": "bn",
+      "relevant": [
+        "ache",
+        "ache-parts"
+      ]
+    },
+    {
+      "id": "khanda",
+      "text": "হঠাৎ",
+      "script": "bn",
+      "relevant": [
+        "khanda",
+        "khanda-legacy"
+      ]
+    },
+    {
+      "id": "khanda-legacy",
+      "text": "হঠাত্‍",
+      "script": "bn",
+      "relevant": [
+        "khanda",
+        "khanda-legacy"
+      ]
+    },
+    {
+      "id": "racket",
+      "text": "র্যাকেট",
+      "script": "bn",
+      "relevant": [
+        "racket",
+        "racket-zwj"
+      ]
+    },
+    {
+      "id": "racket-zwj",
+      "text": "র্‍যাকেট",
+      "script": "bn",
+      "relevant": [
+        "racket",
+        "racket-zwj"
+      ]
+    },
+    {
+      "id": "somoy",
+      "text": "সম\u09df",
+      "script": "bn",
+      "relevant": [
+        "somoy",
+        "somoy-parts"
+      ]
+    },
+    {
+      "id": "chandrabindu",
+      "text": "চাঁদ",
+      "script": "bn",
+      "relevant": [
+        "chandrabindu"
+      ]
+    },
+    {
+      "id": "chad",
+      "text": "চাদ",
+      "script": "bn",
+      "relevant": [
+        "chad"
+      ]
+    },
+    {
+      "id": "hilsa",
+      "text": "ইলিশ",
+      "script": "bn",
+      "relevant": [
+        "hilsa"
+      ]
+    },
+    {
+      "id": "cable",
+      "text": "কেবল",
+      "script": "bn",
+      "relevant": [
+        "usb",
+        "cable-only"
+      ]
+    },
+    {
+      "id": "price-bn",
+      "text": "৫০০",
+      "script": "bn",
+      "relevant": [
+        "price-bn",
+        "price-ascii"
+      ]
+    },
+    {
+      "id": "price-ascii",
+      "text": "500",
+      "script": "digit",
+      "relevant": [
+        "price-bn",
+        "price-ascii"
+      ]
+    },
+    {
+      "id": "basmati",
+      "text": "Basmati",
+      "script": "en",
+      "relevant": [
+        "basmati"
+      ]
+    },
+    {
+      "id": "delivery",
+      "text": "delivery",
+      "script": "en",
+      "relevant": [
+        "mixed-kata"
+      ]
+    },
+    {
+      "id": "iphone",
+      "text": "iPhone",
+      "script": "en",
+      "relevant": [
+        "iphone"
+      ]
+    },
+    {
+      "id": "english",
+      "text": "English",
+      "script": "en",
+      "relevant": [
+        "book"
+      ]
+    },
+    {
+      "id": "usb",
+      "text": "USB",
+      "script": "en",
+      "relevant": [
+        "usb"
+      ]
+    }
+  ]
+}
