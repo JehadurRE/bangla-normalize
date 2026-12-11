@@ -2,6 +2,19 @@
 
 Bangla (Bengali) Unicode normalizer for Dart: orthography, search keys, and grapheme clusters. NFC is not enough for য়, ড়, ঢ়, khanda ta, or vowel-sign order. No Flutter dependency.
 
+[![pub.dev](https://img.shields.io/pub/v/bangla_normalize?style=flat)](https://pub.dev/packages/bangla_normalize)
+[![CI](https://img.shields.io/github/actions/workflow/status/JehadurRE/bangla-normalize/test.yml?branch=main&label=CI&style=flat)](https://github.com/JehadurRE/bangla-normalize/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/github/license/JehadurRE/bangla-normalize?style=flat)](https://github.com/JehadurRE/bangla-normalize/blob/main/LICENSE)
+[![Live Playground](https://img.shields.io/badge/Live_Playground-online-0f5c48?style=flat)](https://bangla-normalize.vercel.app)
+
+![Before and after bangla-normalize. Equality: রয়েছে with composed য় (U+09DF) and the NFC spelling (U+09AF U+09BC) fails === and a unique index before normalize, and matches after. Search: querying কাটা returns 0 results in Orama 3.1 and Lunr 2.3 before and an exact match after; SQLite FTS5 also returns কোটা and কাঁটা before, and only কাটা after bangla-normalize/sqlite.](https://raw.githubusercontent.com/JehadurRE/bangla-normalize/main/docs/images/before-after-problem.png)
+
+The Orama, Lunr, and SQLite rows in that figure are the JavaScript search adapters. This Dart package exposes the same `normalize`, `searchKey`, `graphemes`, and `tokenize`.
+
+[![Playground: রযে়ছে normalizes to রয়েছে, with the search key and graphemes beside the NFC spelling, and the two spellings match after normalize.](https://raw.githubusercontent.com/JehadurRE/bangla-normalize/main/docs/images/playground-screenshot.png)](https://bangla-normalize.vercel.app)
+
+The [live playground](https://bangla-normalize.vercel.app) runs the same three functions in the browser.
+
 ```yaml
 dependencies:
   bangla_normalize: ^0.2.0

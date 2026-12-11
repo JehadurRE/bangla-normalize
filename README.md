@@ -1,4 +1,14 @@
-# Bangla Unicode normalizer
+# bangla-normalize
+
+Normalize Bangla so words that look the same compare, store, and search as one string.
+
+[![npm](https://img.shields.io/npm/v/bangla-normalize?style=flat)](https://www.npmjs.com/package/bangla-normalize)
+[![pub.dev](https://img.shields.io/pub/v/bangla_normalize?style=flat)](https://pub.dev/packages/bangla_normalize)
+[![CI](https://img.shields.io/github/actions/workflow/status/JehadurRE/bangla-normalize/test.yml?branch=main&label=CI&style=flat)](https://github.com/JehadurRE/bangla-normalize/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/github/license/JehadurRE/bangla-normalize?style=flat)](https://github.com/JehadurRE/bangla-normalize/blob/main/LICENSE)
+[![Live Playground](https://img.shields.io/badge/Live_Playground-online-0f5c48?style=flat)](https://bangla-normalize.vercel.app)
+
+![Before and after bangla-normalize. Equality: রয়েছে with composed য় (U+09DF) and the NFC spelling (U+09AF U+09BC) fails === and a unique index before normalize, and matches after. Search: querying কাটা returns 0 results in Orama 3.1 and Lunr 2.3 before and an exact match after; SQLite FTS5 also returns কোটা and কাঁটা before, and only কাটা after bangla-normalize/sqlite.](docs/images/before-after-problem.png)
 
 Two libraries, one set of fixtures:
 
@@ -11,11 +21,17 @@ Author: Md. Jehadur Rahman Emran. License: MIT, copyright 2026.
 
 Two strings can look like the same Bangla word and still fail `===`, a database unique index, or a search. NFC does not close the gap: য়, ড়, and ঢ় are composition exclusions, vowel signs of combining class 0 stay in the order they were typed, legacy khanda ta (`ত` + hasanta + ZWJ) is not ৎ, and a stray ZWJ or ZWNJ changes the bytes without changing the letters. `normalize` picks one storage form. `searchKey` is a separate, lossy key for lookup. `graphemes` splits on clusters so a conjunct is not cut in half.
 
-A static playground in [`demo/`](demo/) runs all three in the browser. `npm run build` at the repo root builds the library and the site. On Vercel, [`vercel.json`](vercel.json) runs [`scripts/vercel.sh`](scripts/vercel.sh) and publishes `demo/dist`. That install omits the library's devDependencies. `better-sqlite3` is only used by the FTS5 tests and the bench, and 11.10.0 cannot build on the project's Node 26. The deploy compiles the library with the TypeScript version pinned in the lockfile. GitHub Actions still installs the full devDependencies and runs the tests.
+## Live Playground
+
+[![Playground: রযে়ছে normalizes to রয়েছে, with the search key and graphemes beside the NFC spelling, and the two spellings match after normalize.](docs/images/playground-screenshot.png)](https://bangla-normalize.vercel.app)
+
+Paste Bangla in the [live playground](https://bangla-normalize.vercel.app). It runs `normalize`, `searchKey`, and `graphemes` in the browser, and checks whether two strings match.
+
+The static site lives in [`demo/`](demo/). `npm run build` at the repo root builds the library and the site. On Vercel, [`vercel.json`](vercel.json) runs [`scripts/vercel.sh`](scripts/vercel.sh) and publishes `demo/dist`. That install omits the library's devDependencies. `better-sqlite3` is only used by the FTS5 tests and the bench, and 11.10.0 cannot build on the project's Node 26. The deploy compiles the library with the TypeScript version pinned in the lockfile. GitHub Actions still installs the full devDependencies and runs the tests.
 
 ## Install
 
-JavaScript (after the npm package is published):
+### JavaScript
 
 ```bash
 npm install bangla-normalize
@@ -30,7 +46,7 @@ graphemes("ক্ষমা");        // ["ক্ষ", "মা"]
 tokenize("কাটা। কোটা", { fold: true }); // ["কাটা", "কোটা"]
 ```
 
-Until then, build it from this repo:
+Build from this repository:
 
 ```bash
 cd packages/bangla-normalize
@@ -41,7 +57,7 @@ node --input-type=module -e 'import { normalize } from "./dist/esm/index.js"; co
 
 CommonJS loads `dist/cjs/index.js`. ESM and TypeScript types load from `dist/esm/`.
 
-Dart (after the pub.dev package is published):
+### Dart
 
 ```yaml
 dependencies:
@@ -158,7 +174,11 @@ Orama 3.1 and Lunr 2.3 return no hits for a Bengali query. Orama's English split
 
 The adapters fold with `searchKey`. কাটা, কোটা, and কাঁটা stay three keys. Candrabindu, ণ/ন, শ/ষ/স, and vowel length stay distinct unless you ask. Mixed Bangla and English stays searchable: Latin words are lowercased, not stemmed. The search engines are optional peers. The package itself has no runtime dependency.
 
+### Benchmarks
+
 Measured 11 December 2026, Node 22.24.0, macro-average over 50 documents and 23 queries (17 Bengali-script, 5 English, 1 ASCII digit). Each query counts equally. Precision is 0 when a query returns nothing. The Bengali columns omit the ASCII query `500`, which is why Orama and Lunr are 0.00 there and not in the all-query columns: English still matches, and `500` finds the Latin price while missing `৫০০`. `npm run bench` in `packages/bangla-normalize` reprints the table. node:sqlite (SQLite 3.54.1) scored the same as better-sqlite3.
+
+![Bengali recall before and after bangla-normalize. Orama 3.1.18 and Lunr 2.3.9 go from 0% to 100%. MiniSearch 7.2.0 and FlexSearch 0.7.43 go from 76% to 100%. SQLite FTS5 3.49.2 recall goes from 82% to 100%, and its Bengali precision goes from 77% to 100%.](docs/images/benchmark-chart.png)
 
 | Engine | Config | Recall | Precision | Bengali recall | Bengali precision | English recall | English precision |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
